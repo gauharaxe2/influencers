@@ -121,3 +121,29 @@ export interface UploadSessionDto {
   headers: Record<string, string>;
   expiresAt: string;
 }
+
+export interface CreatorAdSurfacesDto {
+  enabled: boolean;
+  creatorId: string | null;
+  country: string;
+  language: string;
+}
+
+export interface CreatorEarningsDto {
+  enabled: boolean;
+  currency: "USD" | "PKR" | null;
+  from: string | null;
+  to: string | null;
+  impressions: number;
+  clicks: number;
+  earningsMicros: string;
+  publisherShareBps: number | null;
+  source: "axe" | "ledger" | "none";
+  live: boolean;
+  ledger: {
+    impressions: number;
+    clicks: number;
+    earningsMicros: string;
+    currency: "USD" | "PKR" | null;
+  };
+}

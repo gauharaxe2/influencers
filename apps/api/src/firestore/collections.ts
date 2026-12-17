@@ -9,6 +9,8 @@ export const COLLECTIONS = {
   videos: 'videos',
   uploadSessions: 'uploadSessions',
   uploadTokens: 'uploadTokens',
+  axeAdEvents: 'axeAdEvents',
+  axeCreatorBalances: 'axeCreatorBalances',
 } as const;
 
 export function normalizeEmail(email: string): string {

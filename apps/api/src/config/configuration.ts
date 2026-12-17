@@ -30,6 +30,13 @@ const configSchema = z
       (value) => (value === 'true' ? true : value === 'false' ? false : value),
       z.boolean().default(false),
     ),
+    axeApiBase: z.string().url().optional(),
+    axeAppId: z.string().min(1).max(128).optional(),
+    axeSecretKey: z.string().min(1).optional(),
+    axeWebhookSecret: z.string().min(1).optional(),
+    axePlacementFeed: z.string().min(1).max(128).optional(),
+    axePlacementStory: z.string().min(1).max(128).optional(),
+    axePlacementBanner: z.string().min(1).max(128).optional(),
   })
   .superRefine((config, context) => {
     if (
@@ -149,14 +156,37 @@ const configSchema = z
       }
     }
   })
-  .transform(({ runningOnVercel: _runningOnVercel, ...config }) => ({
-    ...config,
-    firebaseProjectId: config.firebaseProjectId ?? DEVELOPMENT_FIREBASE_PROJECT_ID,
-    jwtAccessSecret: config.jwtAccessSecret ?? DEVELOPMENT_ACCESS_SECRET,
-    jwtRefreshSecret: config.jwtRefreshSecret ?? DEVELOPMENT_REFRESH_SECRET,
-    publicApiUrl: config.publicApiUrl ?? 'http://localhost:4000',
-    webOrigin: config.webOrigin ?? 'http://localhost:3000',
-  }));
+  .transform(
+    ({
+      runningOnVercel: _runningOnVercel,
+      axeApiBase,
+      axeAppId,
+      axeSecretKey,
+      axeWebhookSecret,
+      axePlacementFeed,
+      axePlacementStory,
+      axePlacementBanner,
+      ...config
+    }) => ({
+      ...config,
+      firebaseProjectId: config.firebaseProjectId ?? DEVELOPMENT_FIREBASE_PROJECT_ID,
+      jwtAccessSecret: config.jwtAccessSecret ?? DEVELOPMENT_ACCESS_SECRET,
+      jwtRefreshSecret: config.jwtRefreshSecret ?? DEVELOPMENT_REFRESH_SECRET,
+      publicApiUrl: config.publicApiUrl ?? 'http://localhost:4000',
+      webOrigin: config.webOrigin ?? 'http://localhost:3000',
+      axeAds: {
+        apiBase: axeApiBase ? axeApiBase.replace(/\/+$/, '') : null,
+        appId: axeAppId ?? null,
+        secretKey: axeSecretKey ?? null,
+        webhookSecret: axeWebhookSecret ?? null,
+        placementFeed: axePlacementFeed ?? null,
+        placementStory: axePlacementStory ?? null,
+        placementBanner: axePlacementBanner ?? null,
+        earningsEnabled: Boolean(axeApiBase && axeAppId && axeSecretKey),
+        webhookEnabled: Boolean(axeWebhookSecret && axeAppId),
+      },
+    }),
+  );
 
 export type AppConfig = z.infer<typeof configSchema>;
 
@@ -198,6 +228,13 @@ export function loadConfig(environment: NodeJS.ProcessEnv = process.env): AppCon
     s3SecretAccessKey: useS3 ? readEnv(environment, 'S3_SECRET_ACCESS_KEY') : undefined,
     s3SessionToken: useS3 ? readEnv(environment, 'S3_SESSION_TOKEN') : undefined,
     s3ForcePathStyle: useS3 ? readEnv(environment, 'S3_FORCE_PATH_STYLE') : undefined,
+    axeApiBase: readEnv(environment, 'AXE_ADS_API_BASE'),
+    axeAppId: readEnv(environment, 'AXE_ADS_APP_ID'),
+    axeSecretKey: readEnv(environment, 'AXE_ADS_SECRET_KEY'),
+    axeWebhookSecret: readEnv(environment, 'AXE_ADS_WEBHOOK_SECRET'),
+    axePlacementFeed: readEnv(environment, 'AXE_ADS_PLACEMENT_FEED'),
+    axePlacementStory: readEnv(environment, 'AXE_ADS_PLACEMENT_STORY'),
+    axePlacementBanner: readEnv(environment, 'AXE_ADS_PLACEMENT_BANNER'),
   });
 
   if (!result.success) {
