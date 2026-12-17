@@ -9,6 +9,7 @@ const links: { href: string; label: string; icon: IconName; exact?: boolean }[] 
   { href: "/studio/videos", label: "Videos", icon: "video", exact: true },
   { href: "/studio/videos/new", label: "Upload", icon: "upload" },
   { href: "/studio/profile", label: "Profile", icon: "profile" },
+  { href: "/studio/earnings", label: "Earnings", icon: "wallet" },
 ];
 
 export function StudioNav() {

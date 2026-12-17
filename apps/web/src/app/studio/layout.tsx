@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
-import type { UserDto } from "@creator-platform/contracts";
+import type { CreatorAdSurfacesDto, UserDto } from "@creator-platform/contracts";
 import { Brand } from "@/components/brand";
 import { PoweredBy } from "@/components/powered-by";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { SponsoredAd } from "@/components/ads/sponsored-ad";
 import { SignOutButton } from "@/components/studio/sign-out-button";
 import { StudioNav } from "@/components/studio/studio-nav";
+import { getAdSurfaces } from "@/lib/creator";
 import { getInitials } from "@/lib/format";
 import { getCurrentUser } from "@/lib/session";
 
@@ -15,11 +17,20 @@ export const metadata: Metadata = { title: "Creator studio" };
 export default async function StudioLayout({ children }: { children: ReactNode }) {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
+  const surfaces = user.role === "CREATOR" ? await getAdSurfaces() : null;
 
-  return <StudioFrame user={user}>{children}</StudioFrame>;
+  return <StudioFrame user={user} surfaces={surfaces}>{children}</StudioFrame>;
 }
 
-function StudioFrame({ user, children }: { user: UserDto; children: ReactNode }) {
+function StudioFrame({
+  user,
+  surfaces,
+  children,
+}: {
+  user: UserDto;
+  surfaces: CreatorAdSurfacesDto | null;
+  children: ReactNode;
+}) {
   return (
     <div className="studio-shell">
       <a className="skip-link" href="#studio-content">Skip to content</a>
@@ -27,6 +38,18 @@ function StudioFrame({ user, children }: { user: UserDto; children: ReactNode })
         <div className="studio-sidebar__brand"><Brand /></div>
         <span className="studio-sidebar__label">Workspace</span>
         <StudioNav />
+        {surfaces?.enabled && surfaces.creatorId ? (
+          <div className="studio-sidebar__ad">
+            <SponsoredAd
+              placement="banner"
+              creatorId={surfaces.creatorId}
+              country={surfaces.country}
+              language={surfaces.language}
+              contentCategory="general"
+              viewerId={user.id}
+            />
+          </div>
+        ) : null}
         <div className="sidebar-account">
           <span className="avatar">{getInitials(user.displayName)}</span>
           <span className="sidebar-account__copy"><strong>{user.displayName}</strong><small>{user.email}</small></span>

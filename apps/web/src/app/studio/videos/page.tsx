@@ -1,10 +1,8 @@
 import Link from "next/link";
-import type { VideoDto } from "@creator-platform/contracts";
+import { VideoLibrary } from "@/components/ads/video-library";
 import { EnableCreatorButton } from "@/components/studio/enable-creator-button";
-import { VideoStatusBadge, VisibilityBadge } from "@/components/studio/status-badge";
 import { Icon } from "@/components/icons";
-import { getCreatorVideos } from "@/lib/creator";
-import { formatBytes, formatDate } from "@/lib/format";
+import { getAdSurfaces, getCreatorVideos } from "@/lib/creator";
 import { getCurrentUser } from "@/lib/session";
 
 export default async function VideosPage() {
@@ -26,7 +24,16 @@ export default async function VideosPage() {
     );
   }
 
-  const videos = await getCreatorVideos();
+  const [videos, surfaces] = await Promise.all([getCreatorVideos(), getAdSurfaces()]);
+  const ad =
+    surfaces?.enabled && surfaces.creatorId
+      ? {
+          creatorId: surfaces.creatorId,
+          country: surfaces.country,
+          language: surfaces.language,
+          viewerId: user.id,
+        }
+      : null;
 
   return (
     <div className="studio-page">
@@ -41,37 +48,8 @@ export default async function VideosPage() {
           <Link className="button button--primary" href="/studio/videos/new">Upload your first video <Icon name="arrow-right" /></Link>
         </section>
       ) : (
-        <>
-          <div className="video-table-wrap panel">
-            <table className="video-table">
-              <caption className="sr-only">Your uploaded videos, including visibility, status, file size, and upload date</caption>
-              <thead><tr><th scope="col">Title</th><th scope="col">Visibility</th><th scope="col">Status</th><th scope="col">Size</th><th scope="col">Uploaded</th></tr></thead>
-              <tbody>{videos.map((video) => <VideoRow key={video.id} video={video} />)}</tbody>
-            </table>
-          </div>
-          <div className="video-card-list">
-            {videos.map((video) => (
-              <article className="panel video-card" key={video.id}>
-                <div className="video-card__title"><span className="video-card__icon"><Icon name="video" /></span><h2>{video.title}</h2></div>
-                <div className="video-card__badges"><VisibilityBadge visibility={video.visibility} /><VideoStatusBadge status={video.status} /></div>
-                <dl><div><dt>File size</dt><dd>{formatBytes(video.sizeBytes)}</dd></div><div><dt>Uploaded</dt><dd><time dateTime={video.createdAt}>{formatDate(video.createdAt)}</time></dd></div></dl>
-              </article>
-            ))}
-          </div>
-        </>
+        <VideoLibrary videos={videos} ad={ad} />
       )}
     </div>
-  );
-}
-
-function VideoRow({ video }: { video: VideoDto }) {
-  return (
-    <tr>
-      <td><div className="video-title-cell"><span className="video-title-cell__icon"><Icon name="video" /></span><div><strong>{video.title}</strong><small>{video.fileName}</small></div></div></td>
-      <td><VisibilityBadge visibility={video.visibility} /></td>
-      <td><VideoStatusBadge status={video.status} /></td>
-      <td className="video-table__number">{formatBytes(video.sizeBytes)}</td>
-      <td><time dateTime={video.createdAt}>{formatDate(video.createdAt)}</time></td>
-    </tr>
   );
 }
