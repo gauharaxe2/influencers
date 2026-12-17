@@ -1,0 +1,22 @@
+{
+  "name": "axe-ads-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vendored from gauharaxe2/axe-ads sdk (PR #3, branch cursor/publisher-app-serving-3915). Not published to npm. This build exposes the typed HTTP client used by the Influence API and web app.",
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

@@ -10,7 +10,7 @@ const apiInternalUrl = (
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(appDirectory, "../.."),
-  transpilePackages: ["@creator-platform/contracts"],
+  transpilePackages: ["@creator-platform/contracts", "axe-ads-sdk"],
   async rewrites() {
     return [
       {

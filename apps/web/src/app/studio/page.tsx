@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { VideoDto } from "@creator-platform/contracts";
 import { EnableCreatorButton } from "@/components/studio/enable-creator-button";
 import { Icon } from "@/components/icons";
-import { getCreatorProfile, getCreatorVideos } from "@/lib/creator";
+import { EarningsPanel } from "@/components/studio/earnings-panel";
+import { getCreatorEarnings, getCreatorProfile, getCreatorVideos } from "@/lib/creator";
 import { formatBytes, formatDate, getInitials } from "@/lib/format";
 import { getCurrentUser } from "@/lib/session";
 
@@ -13,9 +14,10 @@ export default async function OverviewPage() {
   const isViewer = user.role === "VIEWER";
   const isAdmin = user.role === "ADMIN";
   const isCreator = user.role === "CREATOR";
-  const [profile, videos] = await Promise.all([
+  const [profile, videos, earnings] = await Promise.all([
     isCreator ? getCreatorProfile() : Promise.resolve(null),
     isCreator ? getCreatorVideos() : Promise.resolve([] as VideoDto[]),
+    isCreator ? getCreatorEarnings() : Promise.resolve(null),
   ]);
 
   const readyCount = videos.filter((video) => video.status === "READY").length;
@@ -39,6 +41,8 @@ export default async function OverviewPage() {
         <article className="stat-card"><span className="stat-card__icon stat-card__icon--amber"><Icon name="clock" /></span><span className="stat-card__label">In progress</span><strong>{inProgressCount}</strong><small>{readyCount} {readyCount === 1 ? "video" : "videos"} ready overall</small></article>
         <article className="stat-card"><span className="stat-card__icon stat-card__icon--pink"><Icon name="film" /></span><span className="stat-card__label">Storage represented</span><strong className="stat-card__value">{formatBytes(storageUsed)}</strong><small>Total source size of your videos</small></article>
       </section>
+
+      {earnings?.enabled ? <EarningsPanel earnings={earnings} compact /> : null}
 
       <div className="overview-grid">
         <section className="panel account-summary">

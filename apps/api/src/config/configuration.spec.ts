@@ -86,5 +86,32 @@ describe('loadConfig', () => {
     expect(config.storageDriver).toBe('local');
     expect(config.publicApiUrl).toBe('https://api.example.com');
     expect(config.webOrigin).toBe('https://app.example.com');
+    expect(config.axeAds.earningsEnabled).toBe(false);
+    expect(config.axeAds.webhookEnabled).toBe(false);
+  });
+
+  it('keeps Axe Ads disabled until the server env vars are set', () => {
+    const blank = loadConfig({
+      AXE_ADS_API_BASE: '   ',
+      AXE_ADS_APP_ID: '',
+      AXE_ADS_SECRET_KEY: '',
+      AXE_ADS_WEBHOOK_SECRET: '',
+    });
+    expect(blank.axeAds.earningsEnabled).toBe(false);
+    expect(blank.axeAds.webhookEnabled).toBe(false);
+    expect(blank.axeAds.secretKey).toBeNull();
+
+    const enabled = loadConfig({
+      AXE_ADS_API_BASE: 'https://ads.example/',
+      AXE_ADS_APP_ID: 'app_demo_influencers',
+      AXE_ADS_SECRET_KEY: 'axe_sk_test_secret',
+      AXE_ADS_WEBHOOK_SECRET: 'whsec_test',
+      AXE_ADS_PLACEMENT_FEED: 'plc_feed',
+    });
+    expect(enabled.axeAds.earningsEnabled).toBe(true);
+    expect(enabled.axeAds.webhookEnabled).toBe(true);
+    expect(enabled.axeAds.apiBase).toBe('https://ads.example');
+    expect(enabled.axeAds.placementFeed).toBe('plc_feed');
+    expect(enabled.axeAds.secretKey).toBe('axe_sk_test_secret');
   });
 });

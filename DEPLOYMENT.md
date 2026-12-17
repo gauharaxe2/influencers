@@ -92,6 +92,43 @@ After both projects exist, set `API_INTERNAL_URL` and `PUBLIC_API_URL` / `WEB_OR
 
 GitHub Actions (`.github/workflows/ci.yml`) runs `npm test` and `npm run build` on pull requests and on `main`. It does not deploy.
 
+## Axe Ads
+
+Ads, creator earnings, and the webhook stay off until the variables below are set. The API boots without them.
+
+The website calls Axe Ads from the browser with the public key. The API calls `GET /api/v1/earnings` with the secret key and verifies webhook signatures. Do not put `AXE_ADS_SECRET_KEY` or `AXE_ADS_WEBHOOK_SECRET` on the web project or in any `NEXT_PUBLIC_` variable.
+
+### API project
+
+| Variable | Purpose |
+| --- | --- |
+| `AXE_ADS_API_BASE` | Axe Ads origin, no trailing slash. |
+| `AXE_ADS_APP_ID` | App id from the Axe Ads Apps page. |
+| `AXE_ADS_SECRET_KEY` | Server key (`axe_sk_…`). Earnings and server calls. |
+| `AXE_ADS_WEBHOOK_SECRET` | Verifies `X-Axe-Signature`. |
+| `AXE_ADS_PLACEMENT_FEED` | Placement id for in-stream feed cards. |
+| `AXE_ADS_PLACEMENT_STORY` | Placement id for a story or reel interstitial. This app has no story or reel player, so the value is unused until that surface exists. |
+| `AXE_ADS_PLACEMENT_BANNER` | Placement id for the profile and sidebar banner. |
+
+Register the webhook on the Axe Ads app as `{PUBLIC_API_URL}/api/v1/axe-ads/webhook`. Point it at the API host. The route reads the raw body, checks `X-Axe-Signature`, and stores each `impression_id` + event type once in Firestore (`axeAdEvents`, `axeCreatorBalances`).
+
+### Web project
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_AXE_ADS_API_BASE` | Same origin as `AXE_ADS_API_BASE`. |
+| `NEXT_PUBLIC_AXE_ADS_APP_ID` | Same app id. |
+| `NEXT_PUBLIC_AXE_ADS_PUBLIC_KEY` | Public key (`axe_pk_…`) only. |
+| `NEXT_PUBLIC_AXE_ADS_PLACEMENT_FEED` | Feed placement id. |
+| `NEXT_PUBLIC_AXE_ADS_PLACEMENT_STORY` | Story placement id. Unused until the app has a story or reel surface. |
+| `NEXT_PUBLIC_AXE_ADS_PLACEMENT_BANNER` | Banner placement id. |
+
+Redeploy the web project after changing any `NEXT_PUBLIC_` variable. An impression is recorded only after the card has been at least half visible for one second. Clicks go through the signed `click_url`. A no-fill or an error renders nothing.
+
+Country policy field `adsEnabled` can turn delivery off for a country even when the env vars are set. The seed now sets `adsEnabled` to true. Re-run `npm run db:seed` to update an existing database, or set the field in Firestore. A missing policy does not block ads.
+
+Creators open **Earnings** in the studio for impressions, clicks, and the 70% share. That amount is `publisher_share_micros` from Axe Ads. Do not apply a second split.
+
 ## What you still need to provide
 
 This setup does not deploy anything and does not contain credentials.

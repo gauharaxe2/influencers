@@ -1,4 +1,4 @@
-import type { CreatorProfileDto, VideoDto } from "@creator-platform/contracts";
+import type { CreatorAdSurfacesDto, CreatorEarningsDto, CreatorProfileDto, VideoDto } from "@creator-platform/contracts";
 import { ServerApiError, serverApi } from "./api-server";
 
 export async function getCreatorProfile(): Promise<CreatorProfileDto | null> {
@@ -13,4 +13,20 @@ export async function getCreatorProfile(): Promise<CreatorProfileDto | null> {
 export async function getCreatorVideos(): Promise<VideoDto[]> {
   const response = await serverApi<{ videos: VideoDto[] }>("/creator/videos");
   return response.videos;
+}
+
+export async function getAdSurfaces(): Promise<CreatorAdSurfacesDto | null> {
+  try {
+    return await serverApi<CreatorAdSurfacesDto>("/creator/ad-surfaces");
+  } catch {
+    return null;
+  }
+}
+
+export async function getCreatorEarnings(): Promise<CreatorEarningsDto | null> {
+  try {
+    return await serverApi<CreatorEarningsDto>("/creator/earnings");
+  } catch {
+    return null;
+  }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import type { CreatorProfileDto, UserDto, UpdateCreatorProfileInput } from "@creator-platform/contracts";
 import { updateCreatorProfileSchema } from "@creator-platform/contracts";
@@ -154,7 +155,7 @@ export function ProfileForm({ user, initialProfile }: { user: UserDto; initialPr
           <div className="panel-heading"><div><span className="eyebrow">Payout status</span><h2>{payout.title}</h2></div></div>
           <PayoutBadge status={profile.payoutStatus} />
           <p>{payout.description}</p>
-          <div className="planned-note"><Icon name="wallet" /><p><strong>Planned revenue model</strong>Influence plans to allocate 30% to the platform and 70% to the creator. This is not a current payout guarantee.</p></div>
+          <div className="planned-note"><Icon name="wallet" /><p><strong>Ad revenue</strong>You keep 70% of ad charges on your content. Axe Ads retains the platform’s 30%. <Link href="/studio/earnings">View ad earnings</Link>. Paying that balance out still depends on verification.</p></div>
         </section>
 
         <section className="panel profile-details">

@@ -3919,6 +3919,155 @@ select {
   }
 }
 
+.sponsored-ad {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--violet) 8%, transparent);
+}
+
+.sponsored-ad--banner {
+  gap: 10px;
+  padding: 12px;
+}
+
+.sponsored-ad--profile {
+  max-width: 720px;
+}
+
+.studio-sidebar__ad {
+  margin-top: 16px;
+}
+
+.sponsored-ad__media {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.sponsored-ad--banner .sponsored-ad__media {
+  max-height: 92px;
+}
+
+.sponsored-ad__copy {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sponsored-ad__copy strong {
+  overflow-wrap: anywhere;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.sponsored-ad__copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.sponsored-ad__label {
+  color: var(--violet);
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sponsored-ad__cta {
+  width: fit-content;
+  min-height: 36px;
+  margin-top: 4px;
+  padding: 8px 14px;
+  font-size: 0.78rem;
+}
+
+.sponsored-ad__cta[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.video-table__ad {
+  white-space: normal;
+}
+
+.earnings-panel {
+  padding: 28px;
+}
+
+.earnings-panel .panel-heading {
+  align-items: flex-end;
+}
+
+.earnings-panel .panel-heading h2 {
+  margin-top: 8px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+.earnings-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.earnings-stats article {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.earnings-stats span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.earnings-stats strong {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.earnings-panel__note {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.planned-note a {
+  color: var(--text-soft);
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .studio-sidebar__ad {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .earnings-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .earnings-panel {
+    padding: 22px 19px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

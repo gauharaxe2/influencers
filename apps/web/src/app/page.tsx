@@ -91,7 +91,7 @@ export default function LandingPage() {
 
         <section className="section revenue-section" id="revenue">
           <div className="container revenue-panel">
-            <div className="revenue-panel__copy"><span className="eyebrow">Planned revenue model</span><h2>More of the value<br /><span>stays with the creator.</span></h2><p>Influence’s planned model is simple: a 30% platform share and a 70% creator share for eligible platform-supported revenue.</p><div className="revenue-panel__caveat"><Icon name="shield" /><p>This is a planned model, not a current payout guarantee. Eligible revenue, fees, markets, and payout timing will be confirmed before launch.</p></div></div>
+            <div className="revenue-panel__copy"><span className="eyebrow">Ad revenue</span><h2>More of the value<br /><span>stays with the creator.</span></h2><p>Eligible ad revenue uses a 30% platform share and a 70% creator share. Axe Ads applies that split before a creator’s total is shown.</p><div className="revenue-panel__caveat"><Icon name="shield" /><p>Payout timing, markets, and verification are confirmed before money is paid out.</p></div></div>
             <div className="revenue-visual">
               <div className="revenue-visual__ring" aria-hidden="true"><div><strong>70<span>%</span></strong><small>creator share</small></div></div>
               <div className="revenue-split" role="img" aria-label="Planned revenue split: 30 percent platform and 70 percent creator"><span className="revenue-split__platform">30%</span><span className="revenue-split__creator">70%</span></div>

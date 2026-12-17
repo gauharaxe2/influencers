@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { APP_GUARD, Reflector } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { AxeAdsModule } from './axe-ads/axe-ads.module';
 import { AuthModule } from './auth/auth.module';
 import { ConfigModule } from './config/config.module';
 import { CreatorModule } from './creator/creator.module';
@@ -19,6 +20,7 @@ import { StorageModule } from './storage/storage.module';
     StorageModule,
     AuthModule,
     CreatorModule,
+    AxeAdsModule,
     HealthModule,
     ThrottlerModule.forRoot([
       {

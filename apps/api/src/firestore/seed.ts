@@ -8,7 +8,7 @@ import { FirestoreService, initializeFirebaseAdmin } from './firestore.service';
 const policyDefaults = {
   signupEnabled: true,
   creatorUploadsEnabled: true,
-  adsEnabled: false,
+  adsEnabled: true,
   payoutsEnabled: false,
   dataRegion: 'asia-south1',
 };
@@ -26,7 +26,7 @@ async function main(): Promise<void> {
       id: 'PK',
       signupEnabled: true,
       creatorUploadsEnabled: true,
-      adsEnabled: false,
+      adsEnabled: true,
       payoutsEnabled: false,
       dataRegion: 'asia-south1',
     },

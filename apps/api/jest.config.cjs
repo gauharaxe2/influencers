@@ -5,6 +5,7 @@ module.exports = {
   clearMocks: true,
   moduleNameMapper: {
     '^@creator-platform/contracts$': '<rootDir>/../../packages/contracts/src/index.ts',
+    '^axe-ads-sdk$': '<rootDir>/../../packages/axe-ads-sdk/src/index.ts',
   },
   transform: {
     '^.+\\.ts$': [
@@ -16,6 +17,7 @@ module.exports = {
           baseUrl: '.',
           paths: {
             '@creator-platform/contracts': ['../../packages/contracts/src/index.ts'],
+            'axe-ads-sdk': ['../../packages/axe-ads-sdk/src/index.ts'],
           },
         },
       },

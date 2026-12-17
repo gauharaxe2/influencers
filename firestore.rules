@@ -46,6 +46,14 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    match /axeAdEvents/{document} {
+      allow read, write: if false;
+    }
+
+    match /axeCreatorBalances/{document} {
+      allow read, write: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

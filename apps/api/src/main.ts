@@ -78,6 +78,29 @@ async function bootstrap(): Promise<void> {
     });
   }
 
+  const webhookRawParser = raw({
+    type: () => true,
+    limit: '100kb',
+    inflate: false,
+  });
+  app.use('/api/v1/axe-ads/webhook', (request: Request, response: Response, next: NextFunction) => {
+    if (request.method !== 'POST') {
+      next();
+      return;
+    }
+    webhookRawParser(request, response, (error?: unknown) => {
+      if (error) {
+        const status = parserErrorStatus(error);
+        response.status(status).json({
+          statusCode: status,
+          message: status === 413 ? 'Webhook body is too large' : 'Invalid webhook body',
+        });
+        return;
+      }
+      next();
+    });
+  });
+
   const jsonParser = json({ limit: '100kb', inflate: false });
   app.use((request: Request, response: Response, next: NextFunction) => {
     jsonParser(request, response, (error?: unknown) => {
